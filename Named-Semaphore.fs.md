@@ -21,6 +21,7 @@ _(Note some of these words use the memory locations of pad in gforth so realize 
    Non Blocking semaphore decrement.  
 
 ## Named Semaphore variable like access words
+_(Note these words do not use pad because they use the structure that sema% or $sema% make!)_
 * sema% ( compilation. "semaphore-name" -- : run-time. -- asema% )
    Makes a structure in Gforth to hold the semaphore access information used in the following words.  Note the name of the semaphore that would be made with this structure is the name of the structure.
 * $sema% ( compilation. caddr u -- : run-time. -- asema% ) 
