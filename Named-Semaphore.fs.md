@@ -1,5 +1,6 @@
 **This file has two sets of words for creating and managing named semaphores in linux.**
 ## Named Semaphore direct access words
+_(Note some of these words use the memory locations of pad in gforth so realize pad maybe clobbered!)_
 * semaphore-constants ( -- noflag asem_t* ) 
    Simply returns the system oflag value and the SEM_FAILED value.  These are used internally in other words below.
 * semaphore-op-existing ( caddr u -- asem_t* nflag ) 
