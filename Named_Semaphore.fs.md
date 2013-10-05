@@ -1,7 +1,7 @@
 * **This file has two sets of words for creating and managing named semaphores in linux.**
 * This Names Semaphore functionality is done by directly accessing the librt functions in c.  This is done with a shared library that is created the first time this file is compiled into your project.  This shared library is called mysemaphore and is stored at /root/.gforth/libcc-named/.libs directory.  Also the directory called /root/.gforth/libcc-named/ is used to compile the shared library.  This means that if you wanted to change something in these words you would need to remove the shared library so it could be recompiled with librt and relinked to work properly.  This can be done by using the basic batch file called clean_mysemaphore_lib in this repository.  Just run this clean_mysemaphore_lib file and next time your code accesses this Named_Semaphore.fs file it will recompiled and recreate the shared library and relink everything at that time.<br>
-## Named Semaphore direct access words
-_(Note some of these words use the memory locations of pad in gforth so realize pad maybe clobbered!)_
+## Named Semaphore direct access words <br>
+_(Note some of these words use the memory locations of pad in gforth so realize pad maybe clobbered!)_ <br>
 * semaphore-constants ( -- noflag asem_t* ) 
    Simply returns the system oflag value and the SEM_FAILED value.  These are used internally in other words below.
 * semaphore-op-existing ( caddr u -- asem_t* nflag ) 
