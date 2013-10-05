@@ -21,6 +21,7 @@ _(Note some of these words use the memory locations of pad in gforth so realize 
    Decrement a semaphore by one but note that this word blocks.
 * semaphore-try- ( asem_t* -- nflag )
    Non Blocking semaphore decrement.  
+
 #### Use like this:
    variable mysemapointer  \ basic gforth variable <br>
    s" asema" 872 semaphore-mk-named [if] drop [then] mysemapointer @ [then] \ this would store the handle for the semaphore named asema in mysemapointer if it was created in the system correctly! <br> 
