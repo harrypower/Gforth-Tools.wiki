@@ -1,1 +1,1 @@
-****This file has two sets of words for creating and managing named semaphores in linux.
+**This file has two sets of words for creating and managing named semaphores in linux.**
