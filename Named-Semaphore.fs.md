@@ -1,1 +1,22 @@
 **This file has two sets of words for creating and managing named semaphores in linux.**
+## Named Semaphore direct access words
+* semaphore-constants ( -- noflag asem_t* ) 
+   Simply returns the system oflag value and the SEM_FAILED value.  These are used internally in other words below.
+* semaphore-op-existing ( caddr u -- asem_t* nflag ) 
+   Opens an existing named semaphore in the system.
+* semaphore-mk-named ( caddr u nvalue -- asem_t* nflag )
+   Creates a named semaphore in the system.
+* semaphore@ ( asem_t* -- nvalue nflag )
+   Accesses a names semaphores value but uses the ponter to the semaphore for access.  You get the pointer when you create it or open an existing one.
+* semaphore-close ( asem_t* -- nflag )
+   Closes access to the semaphore but does not removed the semaphore from the system.
+* semaphore-delete ( caddr u -- nflag )
+   This word will remove the semaphore from the system but you need the name of semaphore not the pointer!
+* semaphore+ ( asem_t* -- nflag )
+   Addes 1 to a semaphore.
+* semaphore- ( asem_t* -- nflag )
+   Decrement a semaphore by one but note that this word blocks.
+* semaphore-try- ( asem_t* -- nflag )
+   Non Blocking semaphore decrement.  
+
+## Named Semaphore variable like access words
