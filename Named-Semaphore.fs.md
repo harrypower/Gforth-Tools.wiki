@@ -20,3 +20,23 @@
    Non Blocking semaphore decrement.  
 
 ## Named Semaphore variable like access words
+* sema% ( compilation. "semaphore-name" -- : run-time. -- asema% )
+   Makes a structure in Gforth to hold the semaphore access information used in the following words.  Note the name of the semaphore that would be made with this structure is the name of the structure.
+* $sema% ( compilation. caddr u -- : run-time. -- asema% ) 
+   Makes a structure in Gforth to hodl the seamphore access information just like sema% but you can give the semaphore a name that is not the same as the structure as in sema%.
+* sema-mk-named ( nvalue asema% -- nflag )
+   Takes structure and makes a new semaphore with the value given.
+* sema-op-exist ( asem% -- nflag )
+   Opens an existing named semaphore.
+* sema@ ( asema% -- nvalue nflag )
+   Retrieves the current value of the named semaphore in the structure.
+* sema-close { asema% -- nflag }
+   Closes access to a named semaphore but does not remove it from the system.
+* sema+ { asema% -- nflag }
+   Increment a named semaphore.
+* sema- { asema% -- nflag }
+   Decrement named semaphore.  Note this blocks.  
+* sema-try- { asema% -- nflag }
+   Decrement named semaphore but this word does not block.
+* sema-delete { asema% -- nflag }
+   Remove a named semaphore from the system. 
