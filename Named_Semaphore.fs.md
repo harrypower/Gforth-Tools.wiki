@@ -51,3 +51,15 @@ _(Note these words do not use pad because they use the structure that sema% or $
    Decrement named semaphore but this word does not block.
 * sema-delete { asema% -- nflag }
    Remove a named semaphore from the system. 
+
+#### Use like this: <br>
+sema% asemaphore           \ makes structure to hold semaphore stuff named "asemaphore" in dictionary.  Will return asema% or the address of the structure when used! <br>
+s" asemaphore" $sema%      \ you can use this to create the semaphore structure aslo.  This allows you to use caps in semaphore name but remember gforth stores names without caps so the created structure can be accessed without caps. <br>
+593 asemaphore sema-mk-named . \ you will show false if asemaphore was created with value 593 in it. <br>
+asemaphore sema@ . .       \ will return 0 593.  The 0 shows the next value is the real value from the semaphore. 593 is the value asemaphore contains now! <br>
+asemaphore sema-close .    \ will return 0.  This means this process does not have access to the semaphore anymore but the structure is still in memory! <br>
+asemaphore sema-op-exist . \ will return 0.  This means the semaphore called "asemaphore" was opened for use by this process. <br>
+asemaphore sema- .         \ will return 0 when it decrements the semaphore as it is blocking. <br>
+asemaphore sema-try- .     \ will return 0 when it decrements "asemaphore" or non zero meaning decrement of asemaphore did not happen. <br>
+asemaphore sema+ .         \ will return 0 when asemaphore is incremented. <br>
+asemaphore sema-delete .   \ will return false if asemaphore was deleted from the system. <br>
