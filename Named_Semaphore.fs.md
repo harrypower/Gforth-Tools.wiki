@@ -21,6 +21,12 @@ _(Note some of these words use the memory locations of pad in gforth so realize 
    Decrement a semaphore by one but note that this word blocks.
 * semaphore-try- ( asem_t* -- nflag )
    Non Blocking semaphore decrement.  
+#### Use like this:
+   variable mysemapointer  \ basic gforth variable <br>
+   s" asema" 872 semaphore-mk-named [if] drop [then] mysemapointer @ [then] \ this would store the handle for the semaphore named asema in mysemapointer if it was created in the system correctly! <br> 
+   mysemapointer @ semaphore@ [if] drop s" semaphore can't be retrieved!" type [else] s"Semaphore value is " type . [then] <br>
+   Basically you can see that you need to manage the storage of the semaphore pointer and the string name for the semaphore in your own way! See below for a structure that does this somewhat for you!
+
 
 ### Named Semaphore variable like access words
 _(Note these words do not use pad because they use the structure that sema% or $sema% make!)_
