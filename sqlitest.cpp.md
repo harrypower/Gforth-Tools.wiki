@@ -1,0 +1,1 @@
+This c++ program is a working sqlite3 interface from the sqlite3 web pages examples.  I just used it as a starting point for my gforth library.  It is left here for reference but is not used in the gforth stuff at all.  
