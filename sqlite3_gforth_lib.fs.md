@@ -11,7 +11,7 @@ This means you give the path of the file to this code to work on that database:
 s" /full-path-to-your-db-file/dbname-here" dbname  
 * -Next you form your SQL statement to get some data from the database:   
 s" select * from mytable ;" dbcmds  
-* - Next you issue give the info to sqlite3 to get your results:  
+* - Next you issue or give the info to sqlite3 to get your results:  
 sendsqlite3cmd throw  
 Note sendsqlite3cmd will return an error if one happens or false (0) if no error.  
 * - Now get the results back for processing in any way you see fit:  
