@@ -4,7 +4,7 @@ These are the sqlite3 parts needed now use the library like this in Gforth:
 * include sqlite3_gforth_lib.fs  
 
 # How to use this library as follows: 
-* -First simply include it into your Gforth code like normal: 
+* -First simply include it into your Gforth code like normal:  
 include sqlite3_gforth_lib.fs 
 * -Now each database is simply a file as sqlite3 is an embeded database that is how it is done. 
 This means you give the path of the file to this code to work on that database: 
