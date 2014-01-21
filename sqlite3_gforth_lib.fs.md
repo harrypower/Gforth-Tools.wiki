@@ -23,8 +23,8 @@ dberrmsg
 This will return the same error number that sendsqlite3cmd returns with also a counted string with error message.  
 * -You will note the SQL return string will have fields and records separated with ',' and cr.  
 To change these separator strings use the follwoing:  
-s" **" dbfieldseparator  
-This makes the field separator "**"   
+s" %*" dbfieldseparator  
+This makes the field separator "%*"   
 s" &" dbrecordseparator   
 This makes the record separator "&"  
 Note there is a special response from SQL called null.  This is handled such that if null is ever returned it is returned as "NULL".  So do not use NULL in your datasets or as a separator string or your code will not know when a real null is encountered in your datasets!  
