@@ -30,7 +30,7 @@ This makes the record separator "&"
 Note there is a special response from SQL called null.  This is handled such that if null is ever returned it is returned as "NULL".  So do not use NULL in your datasets or as a separator string or your code will not know when a real null is encountered in your datasets!  
 * -To prevend memory leaks this code allocates room for the return string and manages that string. 
 Sometimes you will find the 200 bytes allocated will not be enough for the returned SQL result.
-This will cause an error "Return buffer to samll to reiceve all strings from sqlite3!" message. 
+This will cause an error "Return buffer to small to reiceve all strings from sqlite3!" message. 
 This can be fixed by enlarging the return buffer as follows:  
 1000 mkretbuff  
 In fact you can make the return buffer any size you want as long as gforth has that memory to allocate or you will get errors from Gforth about memory issues.  This example sets the buffer to 1000 bytes.  Note after this resizing is done the buffer will stay that size until you change it or your program restarts and then the default 200 bytes will be used.  
