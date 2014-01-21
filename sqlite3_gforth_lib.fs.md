@@ -39,6 +39,7 @@ This can be fixed by enlarging the return buffer as follows:
 In fact you can make the return buffer any size you want as long as gforth has that memory to allocate or you will get errors from Gforth about memory issues.  This example sets the buffer to 1000 bytes.  Note after this resizing is done the buffer will stay that size until you change it or your program restarts and then the default 200 bytes will be used.  
 * -The return strings from dbret$ will only return the amount of the string from SQLITE3 so remember that last part of that string will be the record separator proceeded by the field separator.  
 
+# What you need to do if you changed the sqlite3_gforth_lib.fs code!
 If you make changes to sqlite3_gforth_lib.fs you will need to clean out the old library before using the above include.  Do this by running this:  
 * sudo ./clean_mysqlite3_gforth_lib   
 This is a bash like script that just simply removes the old librarys from the system!
