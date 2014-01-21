@@ -1,9 +1,9 @@
-This is a gforth library to access sqlite3.  Currently it works on Raspbian for Raspberry pi hardware.  This is debian wheezy flavored linux.  Do the following to use the library: 
+This is a gforth library to access sqlite3 in Gforth.  Currently it works on Raspbian for Raspberry pi hardware.  This is debian wheezy flavored linux.  Do the following to use the library: 
 * sudo  apt-get install sqlite3 libsqlite3-dev  
 These are the sqlite3 parts needed now use the library like this in Gforth:
 * include sqlite3_gforth_lib.fs  
 
-# How to use this library as follows: 
+# How to use this library as follows(Note the examples are Gforth code): 
 * -First simply include it into your Gforth code like normal:  
 include sqlite3_gforth_lib.fs 
 * -Now each database is simply a file as sqlite3 is an embeded database that is how it is done.  
@@ -23,10 +23,13 @@ dberrmsg
 This will return the same error number that sendsqlite3cmd returns with also a counted string with error message.  
 * -You will note the SQL return string will have fields and records separated with ',' and cr.  
 To change these separator strings use the follwoing:  
-s" %*" dbfieldseparator  
-This makes the field separator "%*"   
+s" %" dbfieldseparator  
+This makes the field separator "%"   
 s" &" dbrecordseparator   
 This makes the record separator "&"  
+You can make either the field or record separator blank with as follows:  
+s" " dbfieldseparator  
+Realize that this makes it hard to pars the results from your sqlite3 querie.   
 Note there is a special response from SQL called null.  This is handled such that if null is ever returned it is returned as "NULL".  So do not use NULL in your datasets or as a separator string or your code will not know when a real null is encountered in your datasets!  
 * -To prevend memory leaks this code allocates room for the return string and manages that string. 
 Sometimes you will find the 200 bytes allocated will not be enough for the returned SQL result.
