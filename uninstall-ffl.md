@@ -1,0 +1,1 @@
+Uninstall the forth foundation library.  See [ffl-gforth_0.8.0-1_all.deb](https://github.com/harrypower/Gforth-Tools/wiki/ffl-gforth_0.8.0-1_all.deb) for how to use this file!
