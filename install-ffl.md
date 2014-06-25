@@ -1,0 +1,1 @@
+Use this file to install forth foundation library see [ffl-gforth_0.8.0-1_all.deb](https://github.com/harrypower/Gforth-Tools/wiki/ffl-gforth_0.8.0-1_all.deb) on how to do this!
