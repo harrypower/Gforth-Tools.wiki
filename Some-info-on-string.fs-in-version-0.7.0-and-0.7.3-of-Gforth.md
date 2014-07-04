@@ -24,4 +24,4 @@ The reason is when you return the string to the stack you have addresses from th
 `s" some string  adfdf" some$ $!` \ this will store the string  <br>
 `some$ dup $@len 5 - 5 $del`  \ this will remove the last 5 char from the string properly <br>
 `some$ dup $@len 5 - swap $!len ` \ this will also have the same affect as above method but is faster i think because $del uses $!len to do its job so if you do it directly there are less steps<br>
-` 8 some$ $!len ` \ this would return a string of the first 8 char from some$ but have no memory leaks so you can use that is you know the total amount of the first part of the string you need! <br>
+` 8 some$ $!len ` \ this would return a string of the first 8 char from some$ but have no memory leaks so you can use that if you know the total amount of the first part of the string you need! <br>
