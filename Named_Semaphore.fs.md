@@ -3,7 +3,7 @@
 
 ### Named Semaphore direct access words <br>
 _(Note some of these words use the memory locations of pad in gforth so realize pad maybe clobbered!)_ <br>
-* semaphore-constants ( -- noflag asem_t* ) 
+* semaphore-constants ( -- nflag asem_t* ) 
    Simply returns the system oflag value and the SEM_FAILED value.  These are used internally in other words below.
 * semaphore-op-existing ( caddr u -- asem_t* nflag ) 
    Opens an existing named semaphore in the system.
